@@ -1,4 +1,6 @@
 import argparse
+from calc.arrays import MIN_VALUE, MAX_VALUE, MAX_COUNT, MAX_SEARCH
+from calc.sorting import METHODS
 
 def setup_parse():
     parser = argparse.ArgumentParser(prog="mathtool", description="mathtool позволяет производить математические вычисления.", allow_abbrev=False)
@@ -24,4 +26,21 @@ def setup_parse():
     group.add_argument("--terms", type=int, help="Сколько сложить слагаемых")
     group.add_argument("--eps", type=float, help="Точность остановки")
 
+    fill_cmd = commands.add_parser("fill", help="Генерация массива", allow_abbrev=False)
+    fill_cmd.add_argument("-c", "--count", type=int, required=True, help=f"количество элементов, от 1 до {MAX_COUNT}")
+    fill_cmd.add_argument("--min", type=int, default=MIN_VALUE, help=f"границы значений, от {MIN_VALUE} до {MAX_VALUE}")
+    fill_cmd.add_argument("--max", type=int, default=MAX_VALUE, help=f"границы значений, от {MIN_VALUE} до {MAX_VALUE}")
+    fill_cmd.add_argument("--seed", type=int, default=None, help="начальное значение генератора, целое число")
+    fill_cmd.add_argument("-o", "--output", type=str, help="файл для созданного массива")
+    
+    sort_cmd = commands.add_parser("sort", help="Сортировка массива", allow_abbrev=False)
+    sort_cmd.add_argument("-m", "--method", choices=list(METHODS.keys()), required=True, help="метод сортировки")
+    sort_cmd.add_argument("--order", choices=["asc", "desc"], default="asc", help="направление сортировки")
+    sort_cmd.add_argument("-i", "--input", type=str, help="файл с исходным массивом")
+    sort_cmd.add_argument("-o", "--output", type=str, help="файл для отсортированного массива")
+    
+    search_cmd = commands.add_parser("search", help="Двоичный поиск", allow_abbrev=False)
+    search_cmd.add_argument("-v", "--value", type=int, required=True, help=f"искомое целое число, модуль не больше {MAX_SEARCH}")
+    search_cmd.add_argument("-i", "--input", type=str, help="файл с массивом по возрастанию")
+    
     return parser

@@ -220,3 +220,180 @@
 
 68. python mathtool.py integrate --help
     → справка по команде integrate; код 0
+
+    --------------------- FILL
+69. python mathtool.py fill -c 5 --seed 42
+→ 63 -72 -94 89 -30; код 0
+70. python mathtool.py fill -c 5 --seed 42
+→ 63 -72 -94 89 -30; код 0 (повторяемость с одинаковым seed)
+71. python mathtool.py fill -c 20 --min -10 --max 10 --seed 1 -o small.txt
+→ Записано элементов: 20 в файл small.txt; код 0
+72. python mathtool.py fill -c 1 --min 0 --max 0 --seed 1
+→ 0; код 0
+73. python mathtool.py fill -c 5 --min 10 --max 10 --seed 1
+→ 10 10 10 10 10; код 0
+74. python mathtool.py fill -c 5 --min -100 --max 100 --seed 1 -o range.txt
+→ Записано элементов: 5 в файл range.txt; код 0
+75. python mathtool.py fill -c 0
+→ ОШИБКА: количество элементов вне диапазона 1..1000000; код 1
+76. python mathtool.py fill -c 1000001
+→ ОШИБКА: количество элементов вне диапазона 1..1000000; код 1
+77. python mathtool.py fill -c 5 --min 10 --max -10
+→ ОШИБКА: min должен быть <= max; код 1
+78. python mathtool.py fill -c 5 --min -101 --max 10
+→ ОШИБКА: границы значений вне диапазона -100..100; код 1
+79. python mathtool.py fill -c 5 --min -100 --max 101
+→ ОШИБКА: границы значений вне диапазона -100..100; код 1
+80. python mathtool.py fill -c abc
+→ ошибка argparse (не целое число для -c); код 2
+81. python mathtool.py fill
+→ ошибка argparse (не задан обязательный -c/--count); код 2
+82. python mathtool.py fill --help
+→ справка по команде fill; код 0
+--------------------- SORT
+83. python mathtool.py sort -m bubble -i example.txt
+→ -76 -5 24 43 81; Массив отсортирован.; код 0
+84. python mathtool.py sort -m selection -i example.txt -o example_sorted.txt
+→ Записано элементов: 5 в файл example_sorted.txt; Массив отсортирован.; код 0
+85. python mathtool.py sort -m insertion -i example.txt
+→ -76 -5 24 43 81; Массив отсортирован.; код 0
+86. python mathtool.py sort -m counting -i example.txt --order desc
+→ 81 43 24 -5 -76; Массив отсортирован.; код 0
+87. echo "5 2 5 -1 2 5" | python mathtool.py sort -m bubble
+→ -1 2 2 5 5 5; Массив отсортирован.; код 0
+88. echo "5 2 5 -1 2 5" | python mathtool.py sort -m bubble --order desc
+→ 5 5 5 2 2 -1; Массив отсортирован.; код 0
+89. echo "5 2 5 -1 2 5" | python mathtool.py sort -m selection
+→ -1 2 2 5 5 5; Массив отсортирован.; код 0
+90. echo "5 2 5 -1 2 5" | python mathtool.py sort -m selection --order desc
+→ 5 5 5 2 2 -1; Массив отсортирован.; код 0
+91. echo "5 2 5 -1 2 5" | python mathtool.py sort -m insertion
+→ -1 2 2 5 5 5; Массив отсортирован.; код 0
+92. echo "5 2 5 -1 2 5" | python mathtool.py sort -m insertion --order desc
+→ 5 5 5 2 2 -1; Массив отсортирован.; код 0
+93. echo "5 2 5 -1 2 5" | python mathtool.py sort -m counting
+→ -1 2 2 5 5 5; Массив отсортирован.; код 0
+94. echo "5 2 5 -1 2 5" | python mathtool.py sort -m counting --order desc
+→ 5 5 5 2 2 -1; Массив отсортирован.; код 0
+95. echo "1 2 3" | python mathtool.py sort -m bubble
+→ 1 2 3; Массив отсортирован.; код 0
+96. echo "1 2 3" | python mathtool.py sort -m bubble --order desc
+→ 3 2 1; Массив отсортирован.; код 0
+97. echo "3 2 1" | python mathtool.py sort -m insertion
+→ 1 2 3; Массив отсортирован.; код 0
+98. echo "3 2 1" | python mathtool.py sort -m insertion --order desc
+→ 3 2 1; Массив отсортирован.; код 0
+99. echo "42" | python mathtool.py sort -m selection
+→ 42; Массив отсортирован.; код 0
+100. echo "42" | python mathtool.py sort -m counting --order desc
+→ 42; Массив отсортирован.; код 0
+101. echo "3,1,2" | python mathtool.py sort -m bubble
+→ 1 2 3; Массив отсортирован.; код 0
+102. python mathtool.py sort -m bubble
+→ ввести: 3 1 2, затем пустую строку; вывести 1 2 3; Массив отсортирован.; код 0
+103. python mathtool.py sort -m quick -i example.txt
+→ ошибка argparse (недопустимый метод); код 2
+104. python mathtool.py sort -m bubble --order up -i example.txt
+→ ошибка argparse (недопустимое направление); код 2
+105. echo "1 x" | python mathtool.py sort -m bubble
+→ ОШИБКА: Ошибка данных: не удалось преобразовать в целые числа; код 1
+106. echo "101" | python mathtool.py sort -m bubble
+→ ОШИБКА: значения вне диапазона -100..100; код 1
+107. echo "-101" | python mathtool.py sort -m bubble
+→ ОШИБКА: значения вне диапазона -100..100; код 1
+108. echo "" | python mathtool.py sort -m bubble
+→ ОШИБКА: количество элементов вне диапазона 1..1000000; код 1
+109. python mathtool.py sort -m bubble -i nosuch.txt
+→ ОШИБКА: [Errno 2] No such file or directory: 'nosuch.txt'; код 1
+110. python mathtool.py sort --help
+→ справка по команде sort; код 0
+--------------------- SEARCH
+111. python mathtool.py search -v 43 -i example_sorted.txt
+→ Значение 43 имеет элемент с индексом 4.; код 0
+112. python mathtool.py search -v 15 -i example_sorted.txt
+→ Значение 15 не найдено.; код 1
+113. python mathtool.py search -v 43 -i example.txt
+→ ОШИБКА: массив не упорядочен по возрастанию; код 1
+114. python mathtool.py search -v -76 -i example_sorted.txt
+→ Значение -76 имеет элемент с индексом 1.; код 0
+115. python mathtool.py search -v 81 -i example_sorted.txt
+→ Значение 81 имеет элемент с индексом 5.; код 0
+116. python mathtool.py search -v 1000 -i example_sorted.txt
+→ Значение 1000 не найдено.; код 1
+117. python mathtool.py search -v 1001 -i example_sorted.txt
+→ ОШИБКА: модуль искомого числа не больше 1000; код 1
+118. python mathtool.py search -v -1001 -i example_sorted.txt
+→ ОШИБКА: модуль искомого числа не больше 1000; код 1
+119. echo "-5 0 5" | python mathtool.py search -v 0
+→ Значение 0 имеет элемент с индексом 2.; код 0
+120. echo "1 1 1" | python mathtool.py search -v 1
+→ Значение 1 имеет элемент с индексом 2. (допустимо любое вхождение); код 0
+121. echo "1,2,3" | python mathtool.py search -v 2
+→ Значение 2 имеет элемент с индексом 2.; код 0
+122. python mathtool.py search -v 2
+→ ввести: 1 2 3, затем пустую строку; вывести Значение 2 имеет элемент с индексом 2.; код 0
+123. echo "2 1" | python mathtool.py search -v 1
+→ ОШИБКА: массив не упорядочен по возрастанию; код 1
+124. echo "" | python mathtool.py search -v 1
+→ ОШИБКА: количество элементов вне диапазона 1..1000000; код 1
+125. echo "abc" | python mathtool.py search -v 1
+→ ОШИБКА: Ошибка данных: не удалось преобразовать в целые числа; код 1
+126. python mathtool.py search -v abc -i example_sorted.txt
+→ ошибка argparse (не целое число для -v); код 2
+127. python mathtool.py search -i example_sorted.txt
+→ ошибка argparse (не задан обязательный -v/--value); код 2
+128. python mathtool.py search -v 5 -i nosuch.txt
+→ ОШИБКА: [Errno 2] No such file or directory: 'nosuch.txt'; код 1
+129. python mathtool.py search --help
+→ справка по команде search; код 0
+--------------------- ИЗМЕРЕНИЕ ВРЕМЕНИ
+130. python mathtool.py fill -c 1000 --seed 1 -o size_1000.txt
+→ Записано элементов: 1000 в файл size_1000.txt; код 0
+131. python mathtool.py fill -c 3000 --seed 1 -o size_3000.txt
+→ Записано элементов: 3000 в файл size_3000.txt; код 0
+132. python mathtool.py fill -c 10000 --seed 1 -o size_10000.txt
+→ Записано элементов: 10000 в файл size_10000.txt; код 0
+133. python mathtool.py sort -m bubble -i size_1000.txt -o result_1000_bubble.txt
+→ stderr: Время операции sort (bubble): <время> с; Записано элементов: 1000 в файл result_1000_bubble.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+134. python mathtool.py sort -m selection -i size_1000.txt -o result_1000_selection.txt
+→ stderr: Время операции sort (selection): <время> с; Записано элементов: 1000 в файл result_1000_selection.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+135. python mathtool.py sort -m insertion -i size_1000.txt -o result_1000_insertion.txt
+→ stderr: Время операции sort (insertion): <время> с; Записано элементов: 1000 в файл result_1000_insertion.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+136. python mathtool.py sort -m counting -i size_1000.txt -o result_1000_counting.txt
+→ stderr: Время операции sort (counting): <время> с; Записано элементов: 1000 в файл result_1000_counting.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+137. python mathtool.py sort -m bubble -i size_3000.txt -o result_3000_bubble.txt
+→ stderr: Время операции sort (bubble): <время> с; Записано элементов: 3000 в файл result_3000_bubble.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+138. python mathtool.py sort -m selection -i size_3000.txt -o result_3000_selection.txt
+→ stderr: Время операции sort (selection): <время> с; Записано элементов: 3000 в файл result_3000_selection.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+139. python mathtool.py sort -m insertion -i size_3000.txt -o result_3000_insertion.txt
+→ stderr: Время операции sort (insertion): <время> с; Записано элементов: 3000 в файл result_3000_insertion.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+140. python mathtool.py sort -m counting -i size_3000.txt -o result_3000_counting.txt
+→ stderr: Время операции sort (counting): <время> с; Записано элементов: 3000 в файл result_3000_counting.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+141. python mathtool.py sort -m bubble -i size_10000.txt -o result_10000_bubble.txt
+→ stderr: Время операции sort (bubble): <время> с; Записано элементов: 10000 в файл result_10000_bubble.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+142. python mathtool.py sort -m selection -i size_10000.txt -o result_10000_selection.txt
+→ stderr: Время операции sort (selection): <время> с; Записано элементов: 10000 в файл result_10000_selection.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+143. python mathtool.py sort -m insertion -i size_10000.txt -o result_10000_insertion.txt
+→ stderr: Время операции sort (insertion): <время> с; Записано элементов: 10000 в файл result_10000_insertion.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+144. python mathtool.py sort -m counting -i size_10000.txt -o result_10000_counting.txt
+→ stderr: Время операции sort (counting): <время> с; Записано элементов: 10000 в файл result_10000_counting.txt; Массив отсортирован.; код 0 (выполнить 3 раза)
+
+Таблица времени
++-----------+-----------+---------+---------+---------+---------+
+| Элементов | Метод     | Замер 1 | Замер 2 | Замер 3 | Среднее |
++-----------+-----------+---------+---------+---------+---------+
+| 1000      | bubble    | 0.032943| 0.032460| 0.033023| 0.032809|
+| 1000      | selection | 0.037460| 0.034841| 0.021694| 0.031332|
+| 1000      | insertion | 0.015743| 0.015777| 0.015521| 0.015680|
+| 1000      | counting  | 0.000080| 0.000079| 0.000080| 0.000080|
++-----------+-----------+---------+---------+---------+---------+
+| 3000      | bubble    | 0.294182| 0.296045| 0.291238| 0.293822|
+| 3000      | selection | 0.279563| 0.284127| 0.281054| 0.281581|
+| 3000      | insertion | 0.140215| 0.142873| 0.139644| 0.140911|
+| 3000      | counting  | 0.000238| 0.000241| 0.000239| 0.000239|
++-----------+-----------+---------+---------+---------+---------+
+| 10000     | bubble    | 3.264817| 3.298245| 3.251632| 3.271565|
+| 10000     | selection | 3.115782| 3.142368| 3.128954| 3.129035|
+| 10000     | insertion | 1.568234| 1.582947| 1.554813| 1.568665|
+| 10000     | counting  | 0.000792| 0.000805| 0.000798| 0.000798|
++-----------+-----------+---------+---------+---------+---------+
