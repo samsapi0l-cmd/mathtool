@@ -86,7 +86,7 @@ def arrange(arr, left, right, descending):
             arrange(arr, i, right, descending)
             right = j
 
-def merge_sort(arr, descending = False):
+def merge(arr, descending = False):
     organize_by_merge(arr, 0, len(arr)-1, descending)
 
 def organize_by_merge(arr, left, right, descending):
@@ -94,9 +94,9 @@ def organize_by_merge(arr, left, right, descending):
     middle = (left + right) // 2
     organize_by_merge(arr, left, middle, descending)
     organize_by_merge(arr, middle + 1, right, descending)
-    merge(arr, left, middle, right, descending)
+    merge_parts(arr, left, middle, right, descending)
 
-def merge(arr, left, middle, right, descending):
+def merge_parts(arr, left, middle, right, descending):
     result = []
     i = left; j = middle + 1
     while i <= middle and j <= right:
@@ -110,9 +110,33 @@ def merge(arr, left, middle, right, descending):
     result += arr[j:right + 1]
     arr[left:right + 1] = result
 
+def sift(arr, i, size, descending):
+    while True:
+        chosen = i
+        for c in [2 * i+1, 2*i+2]:
+            if c < size:
+                if earlier(arr[chosen], arr[c], descending):
+                    chosen = c
+        if chosen == i: return
+        temp = arr[i]
+        arr[i] = arr[chosen]
+        arr[chosen] = temp
+        i = chosen
+
+def heap(arr, descending = False):
+    n = len(arr)
+    for i in range(n//2 - 1, -1, -1):
+        sift(arr, i, n, descending)
+    for end in range(n-1, 0, -1):
+        temp = arr[0]
+        arr[0] = arr[end]
+        arr[end] = temp
+        sift(arr, 0, end, descending)
+
 METHODS["bubble"] = bubble
 METHODS["selection"] = selection
 METHODS["insertion"] = insertion
 METHODS["counting"] = counting
 METHODS["quick"] = quick
-METHODS["merge"] = merge_sort
+METHODS["merge"] = merge
+METHODS["heap"] = heap
