@@ -15,8 +15,8 @@ def bubble(arr, descending=False):
             if out_of_order(arr[j], arr[j+1], descending):
                 arr[j], arr[j+1] = arr[j+1], arr[j]
                 swapped = True
-        if not swapped:
-            break
+        if not swapped: 
+            break 
 
 def selection(arr, descending=False):
     n = len(arr)
@@ -55,7 +55,39 @@ def counting(arr, descending=False):
             arr[k] = val
             k += 1
 
+def earlier(a, b, descending):
+    if descending:
+        return a>b
+    return a<b
+
+def quick(arr, descending=False):
+    if len(arr) <= 1:
+        return
+    arrange(arr,0,len(arr)-1,descending)
+
+def arrange(arr, left, right, descending):
+    while left < right:
+        support = arr[(left + right) // 2]
+        i = left
+        j = right
+        while i <= j:
+            while earlier(arr[i], support, descending): i += 1
+            while earlier(support, arr[j], descending): j -= 1
+            if i <= j:
+                temp = arr[i]
+                arr[i] = arr[j]
+                arr[j] = temp
+                i += 1
+                j -= 1
+        if (j - left) < (right - i):
+            arrange(arr, left, j, descending)
+            left = i
+        else:
+            arrange(arr, i, right, descending)
+            right = j
+            
 METHODS["bubble"] = bubble
 METHODS["selection"] = selection
 METHODS["insertion"] = insertion
 METHODS["counting"] = counting
+METHODS["quick"] = quick
