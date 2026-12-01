@@ -85,9 +85,34 @@ def arrange(arr, left, right, descending):
         else:
             arrange(arr, i, right, descending)
             right = j
-            
+
+def merge_sort(arr, descending = False):
+    organize_by_merge(arr, 0, len(arr)-1, descending)
+
+def organize_by_merge(arr, left, right, descending):
+    if left >= right: return
+    middle = (left + right) // 2
+    organize_by_merge(arr, left, middle, descending)
+    organize_by_merge(arr, middle + 1, right, descending)
+    merge(arr, left, middle, right, descending)
+
+def merge(arr, left, middle, right, descending):
+    result = []
+    i = left; j = middle + 1
+    while i <= middle and j <= right:
+        if earlier(arr[j],arr[i],descending):
+            result.append(arr[j])
+            j += 1
+        else:
+            result.append(arr[i])
+            i += 1
+    result += arr[i:middle + 1]
+    result += arr[j:right + 1]
+    arr[left:right + 1] = result
+
 METHODS["bubble"] = bubble
 METHODS["selection"] = selection
 METHODS["insertion"] = insertion
 METHODS["counting"] = counting
 METHODS["quick"] = quick
+METHODS["merge"] = merge_sort
