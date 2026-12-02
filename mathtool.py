@@ -4,7 +4,8 @@ from calc.equation import prepareAndSolve
 from calc.stats import stats
 from calc.series import series
 from calc.integration import integrate
-from calc.arrays import read_array, fill, write_array, binary_search, MIN_VALUE, MAX_VALUE, MAX_COUNT, MAX_SEARCH
+from calc.arrays import read_array, fill, write_array, binary_search, shuffle, MIN_VALUE, MAX_VALUE, MAX_COUNT, MAX_SEARCH
+from calc.selection import statistic
 from calc.sorting import METHODS
 import cli
 
@@ -55,7 +56,22 @@ def search_handler(args):
     else:
         print(f"Значение {args.value} имеет элемент с индексом {idx + 1}.")
         return 0
-    
+
+def select_handler(args):
+    arr = read_array(args.input)
+    value = measure("select", statistic, [arr, args.rank, args.seed])
+    print(f"Значение порядковой статистики: {value}")
+    return 0
+
+def shuffle_handler(args):
+    arr = read_array(args.input)
+    if not arr:
+        raise ValueError("Входной массив не должен быть пустым")
+    measure("shuffle", shuffle, [arr, args.seed])
+    write_array(arr, args.output)
+    print("Массив перемешан.")
+    return 0
+
 def main(argv):
     parser = cli.setup_parse() # настраиваем парсер
     args = parser.parse_args(argv) # скармливаем ему аргументы
@@ -71,7 +87,9 @@ def main(argv):
         "integrate" : integrate,
         "fill": fill_handler,
         "sort": sort_handler,
-        "search": search_handler
+        "search": search_handler,
+        "select": select_handler,
+        "shuffle": shuffle_handler
     }
     try:
         return handlers[args.command](args) #вызывает нужную команду, передавая аргументы, чтобы они могли посмотреть нужные параметры

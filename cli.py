@@ -42,5 +42,15 @@ def setup_parse():
     search_cmd = commands.add_parser("search", help="Двоичный поиск", allow_abbrev=False)
     search_cmd.add_argument("-v", "--value", type=int, required=True, help=f"искомое целое число, модуль не больше {MAX_SEARCH}")
     search_cmd.add_argument("-i", "--input", type=str, help="файл с массивом по возрастанию")
+
+    select_cmd = commands.add_parser("select", help="Поиск k-й порядковой статистики", allow_abbrev=False)
+    select_cmd.add_argument("-k", "--rank", type=int, required=True, help="номер статистики, целое число от 1 до длины массива")
+    select_cmd.add_argument("-i", "--input", type=str, help="файл с исходным массивом")
+    select_cmd.add_argument("--seed", type=int, default=None, help="начальное значение генератора, целое число")
+
+    shuffle_cmd = commands.add_parser("shuffle", help="Перемешивание массива", allow_abbrev=False)
+    shuffle_cmd.add_argument("-i", "--input", type=str, help="файл с исходным массивом")
+    shuffle_cmd.add_argument("--seed", type=int, default=None, help="начальное значение генератора, целое число")
+    shuffle_cmd.add_argument("-o", "--output", type=str, help="файл с перемешанным массивом")
     
     return parser

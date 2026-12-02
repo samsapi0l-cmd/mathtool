@@ -65,3 +65,9 @@ def binary_search(arr, target):
         else:
             right = mid - 1
     return None
+
+def shuffle(arr, seed=None):
+    rng = random.Random(seed)
+    for i in range(len(arr) - 1, 0, -1):
+        j = rng.randint(0, i)
+        arr[i], arr[j] = arr[j], arr[i]
