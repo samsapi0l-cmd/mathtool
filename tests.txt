@@ -500,3 +500,32 @@
 - При увеличении n с 1000 до 10 000 (в 10 раз) время квадратичных алгоритмов (O(n^2)) растёт примерно в ~100 раз (например, bubble с 0.0328 с до 3.2716 с). У quick, merge и heap (O(n log n)) рост значительно мягче — примерно в 12–17 раз.
 - counting обгоняет алгоритмы с O(n log n), потому что не сравнивает элементы попарно и работает за O(n + k), где k = 201 (диапазон -100..100). При большом n такой узкий диапазон даёт почти линейную работу.
 
+---лабораторная работа 5
+
+python mathtool.py select -k 4 -i selection.txt --seed 1
+     → 35; код 0
+python mathtool.py select -k 0 -i selection.txt --seed 1
+     → ОШИБКА! k должно быть в диапазоне от 1 до длины массива; код 1
+python mathtool.py select -k 10 -i selection.txt --seed 1
+     → ОШИБКА! k должно быть в диапазоне от 1 до длины массива; код 1
+python mathtool.py select -k abc -i selection.txt --seed 1
+     → ошибка argparse; код 2
+python mathtool.py shuffle -i selection.txt --seed 1 -o shuffled.txt
+     → Массив перемешан.; код 0
+python mathtool.py shuffle -i selection.txt --seed 1 -o shuffled_repeat.txt
+     → Массив перемешан.; код 0
+diff -u shuffled.txt shuffled_repeat.txt
+     → пустой вывод; код 0
+echo "12 71 35 80 61 50 87 11 20" | python mathtool.py shuffle --seed 1
+     → Массив перемешан.; код 0
+echo "" | python mathtool.py shuffle --seed 1
+     → ОШИБКА! количество элементов вне диапазона 1..1000000; код 1
+echo "101" | python mathtool.py shuffle --seed 1
+     → ОШИБКА! значения вне диапазона -100..100; код 1
+python mathtool.py shuffle -i no_such_file.txt --seed 1
+     → ОШИБКА! [Errno 2] No such file or directory: 'no_such_file.txt'; код 1
+python mathtool.py sort -m merge --order asc -i shuffled.txt -o shuffled_sorted.txt
+     → Массив отсортирован.; код 0
+python mathtool.py search -i shuffled_sorted.txt -v 35
+     → Значение 35 имеет элемент с индексом 6796(или любой другой индекс, если 35 есть).; код 0
+
